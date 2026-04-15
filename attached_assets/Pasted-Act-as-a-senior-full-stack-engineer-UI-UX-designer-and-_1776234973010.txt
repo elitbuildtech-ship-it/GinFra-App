@@ -1,0 +1,200 @@
+Act as a senior full-stack engineer, UI/UX designer, and system architect.
+
+Your task is to BUILD (not explain) a complete, production-ready, modern CRM dashboard web app called:
+
+“GINFRA CRM – Real Estate Operations Platform”
+
+==================================================
+CORE REQUIREMENTS
+=================
+
+Create a FULLY WORKING frontend (with mock backend/data) using:
+
+* React (Vite)
+* Tailwind CSS (preferred) OR Bootstrap 5 (clean admin style)
+* Component-based architecture
+* Clean folder structure
+* Fully responsive (desktop + tablet + mobile)
+
+==================================================
+UI/UX DESIGN RULES (VERY IMPORTANT)
+===================================
+
+* Minimalist, premium SaaS design (inspired by Salesforce, Zoho, HubSpot)
+* Use soft shadows, spacing, and clean typography (Inter/Poppins)
+* Avoid clutter, keep everything clean and structured
+* Smooth hover effects and transitions (200ms ease-in-out)
+* Use card-based layout
+* Sticky top navbar + collapsible sidebar
+
+COLOR SYSTEM:
+Primary: #2563EB
+Secondary: #10B981
+Accent: #F59E0B
+Background: #F9FAFB
+Cards: #FFFFFF
+Text: #111827
+
+==================================================
+APP STRUCTURE
+=============
+
+Create sidebar navigation with:
+
+* Dashboard
+* Leads
+* Site Visits
+* Expenses
+* Attendance
+* Inventory
+* CRM / Clients
+* Reports
+* Settings
+
+==================================================
+DASHBOARD PAGE (MAIN FOCUS)
+===========================
+
+Build a visually stunning dashboard including:
+
+1. TOP STATS CARDS (grid layout)
+
+   * Total Leads
+   * Active Deals
+   * Site Visits Today
+   * Monthly Expenses
+   * Attendance Summary
+
+   Each card must include:
+
+   * Icon
+   * Title
+   * Value
+   * Small trend indicator (↑ ↓)
+   * Subtle shadow + hover lift
+
+---
+
+2. LEADS PIPELINE (KANBAN STYLE)
+   Columns:
+
+   * New Lead
+   * Contacted
+   * Site Visit
+   * Negotiation
+   * Closed
+
+   Features:
+
+   * Drag and drop cards
+   * Each card shows name, budget, status
+
+---
+
+3. ACTIVITY TIMELINE
+
+   * Vertical timeline
+   * Icons + timestamps
+   * Example:
+     “Rahul added new lead”
+     “Expense approved”
+
+---
+
+4. PERFORMANCE CHARTS
+   Use charts (Recharts or Chart.js):
+
+   * Revenue vs Expenses (line chart)
+   * Lead Conversion Rate (bar chart)
+
+---
+
+5. QUICK ACTION PANEL
+   Floating or right panel with buttons:
+
+   * Add Lead
+   * Add Site Visit
+   * Add Expense
+   * Mark Attendance
+
+==================================================
+OTHER MODULE PAGES (BASIC UI)
+=============================
+
+Create basic pages with tables + forms for:
+
+* Leads (table + add form)
+* Site Visits (list + add form)
+* Expenses (submission + status)
+* Attendance (calendar or list)
+* Inventory (table view)
+* CRM (client list)
+* Reports (charts + export button)
+* Settings (profile + preferences)
+
+==================================================
+COMPONENTS TO BUILD
+===================
+
+* Sidebar (collapsible)
+* Navbar (search + profile)
+* Card component
+* Table component
+* Form component
+* Modal component
+* Chart component
+
+==================================================
+ADVANCED UX FEATURES
+====================
+
+* Skeleton loaders (no blank screens)
+* Toast notifications (success/error)
+* Responsive mobile layout with bottom navigation
+* Smooth transitions
+* Clean empty states
+
+==================================================
+DATA HANDLING
+=============
+
+* Use mock JSON data or local state
+* Simulate API calls using async functions
+* Keep code ready for backend integration
+
+==================================================
+CODE QUALITY
+============
+
+* Modular reusable components
+* Clean readable code
+* Proper folder structure:
+  /components
+  /pages
+  /layouts
+  /data
+  /utils
+
+==================================================
+OUTPUT
+======
+
+* Fully working UI
+* No placeholders like “lorem ipsum”
+* Realistic CRM data
+* Ready to run using: npm install && npm run dev
+
+==================================================
+BONUS (IF POSSIBLE)
+===================
+
+* Dark mode toggle
+* Role-based UI (Admin / Manager / Agent)
+* Simple animations (Framer Motion)
+
+==================================================
+
+IMPORTANT:
+Do NOT explain anything.
+Do NOT ask questions.
+Directly generate complete working code.
