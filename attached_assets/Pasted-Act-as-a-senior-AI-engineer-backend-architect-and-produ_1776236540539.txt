@@ -1,0 +1,226 @@
+Act as a senior AI engineer, backend architect, and product designer.
+
+Your task is to UPGRADE the existing:
+
+“GINFRA CRM – Real Estate Operations Platform”
+
+by adding AI-powered features that automate sales, improve conversion, and provide smart insights.
+
+==================================================
+CORE AI FEATURES TO BUILD
+=========================
+
+1. AUTO FOLLOW-UP SYSTEM
+2. LEAD SCORING ENGINE
+3. SMART INSIGHTS DASHBOARD
+4. PREDICTIVE ANALYTICS
+5. AI SUGGESTIONS (Next Best Action)
+
+==================================================
+
+1. AUTO FOLLOW-UP SYSTEM
+   ==================================================
+
+Build an automated follow-up engine:
+
+* Trigger follow-ups based on:
+
+  * Lead status change
+  * No activity for X days
+  * Missed site visit
+  * Pending deal
+
+* Follow-up channels:
+
+  * Email (nodemailer)
+  * WhatsApp (mock or API-ready)
+  * In-app notifications
+
+* Create table: follow_ups
+
+  * id
+  * lead_id (FK)
+  * message
+  * scheduled_at
+  * status (pending, sent, failed)
+
+* Cron job:
+
+  * Runs every 5 minutes
+  * Sends scheduled follow-ups automatically
+
+* Smart message generation:
+
+  * Generate personalized message using AI logic
+  * Example:
+    “Hi {name}, just checking if you’re still interested in properties under ₹{budget}…”
+
+==================================================
+2. LEAD SCORING ENGINE
+======================
+
+Assign score (0–100) to each lead:
+
+Scoring factors:
+
+* Budget size
+* Interaction frequency
+* Site visits count
+* Response time
+* Status progression
+
+Store in DB:
+
+* leads.score
+
+Logic:
+
+* High budget + multiple visits = high score
+* No response = low score
+
+Expose API:
+GET /api/leads/:id/score
+
+==================================================
+3. SMART INSIGHTS DASHBOARD
+===========================
+
+Create AI insights endpoint:
+
+GET /api/ai/insights
+
+Return:
+
+* “Top performing agent”
+* “Best lead source”
+* “Conversion rate trend”
+* “High-value leads”
+
+Use aggregation queries on:
+
+* leads
+* deals
+* expenses
+* attendance
+
+==================================================
+4. PREDICTIVE ANALYTICS
+=======================
+
+Add simple prediction logic:
+
+* Predict:
+
+  * Probability of lead conversion (%)
+  * Expected revenue this month
+
+Create:
+GET /api/ai/predictions
+
+Logic:
+
+* Based on past closed deals
+* Lead score + behavior
+
+==================================================
+5. AI NEXT BEST ACTION
+======================
+
+For each lead suggest:
+
+* “Call now”
+* “Schedule visit”
+* “Send offer”
+* “Drop lead”
+
+API:
+GET /api/ai/recommendations/:leadId
+
+==================================================
+BACKEND IMPLEMENTATION
+======================
+
+* Create /src/ai module
+
+* Services:
+
+  * scoring.service.js
+  * followup.service.js
+  * insights.service.js
+  * prediction.service.js
+
+* Add cron jobs using node-cron
+
+==================================================
+FRONTEND INTEGRATION
+====================
+
+Dashboard additions:
+
+1. AI Insights Card
+
+   * Show smart business insights
+
+2. Lead Table:
+
+   * Add “Score” column (color-coded)
+   * Add “AI Suggestion” badge
+
+3. Notifications:
+
+   * Show auto follow-up alerts
+
+4. Charts:
+
+   * Prediction graphs
+
+==================================================
+UX REQUIREMENTS
+===============
+
+* Clean, minimal UI
+
+* Use badges:
+
+  * High Score = Green
+  * Medium = Yellow
+  * Low = Red
+
+* Tooltips for AI suggestions
+
+==================================================
+BONUS (ADVANCED AI)
+===================
+
+* Integrate OpenAI API (optional):
+
+  * Generate follow-up messages
+  * Summarize client notes
+
+* Add “AI Assistant” chat panel:
+
+  * Ask: “Show hot leads”
+  * Ask: “Why sales dropped?”
+
+==================================================
+SECURITY & PERFORMANCE
+======================
+
+* Optimize queries
+* Cache insights (Redis optional)
+* Protect AI routes with auth
+
+==================================================
+OUTPUT
+======
+
+* Fully working AI-powered backend + frontend integration
+* Real-time automation
+* Production-ready logic (no fake placeholders)
+
+==================================================
+
+IMPORTANT:
+Do NOT explain anything.
+Do NOT ask questions.
+Generate full working AI feature implementation code.

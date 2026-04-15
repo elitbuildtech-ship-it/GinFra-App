@@ -1,0 +1,240 @@
+Act as a senior backend engineer and system architect.
+
+Your task is to BUILD (not explain) a complete, production-ready backend system for:
+
+“GINFRA CRM – Real Estate Operations Platform”
+
+==================================================
+TECH STACK (STRICT)
+===================
+
+* Node.js (Express.js)
+* MySQL (using mysql2 or Sequelize ORM)
+* JWT Authentication
+* REST API (modular structure)
+* dotenv for environment config
+* bcrypt for password hashing
+
+==================================================
+CORE REQUIREMENTS
+=================
+
+* Build a scalable backend with clean architecture
+* Use MVC or modular pattern
+* Proper folder structure
+* Ready for production deployment
+* Fully connected relational database
+
+==================================================
+PROJECT STRUCTURE
+=================
+
+/src
+/config
+/controllers
+/routes
+/models
+/middlewares
+/services
+/utils
+
+server.js
+.env
+
+==================================================
+DATABASE DESIGN (VERY IMPORTANT)
+================================
+
+Design a RELATIONAL MySQL database with proper:
+
+* Primary Keys
+* Foreign Keys
+* Indexes
+* Normalization
+
+Create following tables:
+
+1. users
+
+   * id (PK)
+   * name
+   * email (unique)
+   * password
+   * role (admin, manager, agent)
+   * phone
+   * created_at
+
+2. leads
+
+   * id (PK)
+   * name
+   * phone
+   * budget
+   * source
+   * status (new, contacted, visit, negotiation, closed)
+   * assigned_to (FK → users.id)
+   * created_at
+
+3. site_visits
+
+   * id (PK)
+   * lead_id (FK)
+   * user_id (FK)
+   * visit_date
+   * location
+   * notes
+
+4. expenses
+
+   * id (PK)
+   * user_id (FK)
+   * amount
+   * category
+   * description
+   * status (pending, approved, rejected)
+   * created_at
+
+5. attendance
+
+   * id (PK)
+   * user_id (FK)
+   * date
+   * check_in
+   * check_out
+   * status
+
+6. inventory
+
+   * id (PK)
+   * property_name
+   * location
+   * price
+   * status (available, sold)
+   * added_by (FK → users.id)
+
+7. clients
+
+   * id (PK)
+   * name
+   * phone
+   * email
+   * linked_lead_id (FK)
+
+==================================================
+AUTHENTICATION SYSTEM
+=====================
+
+* JWT आधारित authentication
+* Login / Register APIs
+* Password hashing (bcrypt)
+* Role-based access middleware
+
+==================================================
+API ENDPOINTS
+=============
+
+AUTH:
+
+* POST /api/auth/register
+* POST /api/auth/login
+
+USERS:
+
+* GET /api/users
+* GET /api/users/:id
+
+LEADS:
+
+* GET /api/leads
+* POST /api/leads
+* PUT /api/leads/:id
+* DELETE /api/leads/:id
+
+SITE VISITS:
+
+* GET /api/site-visits
+* POST /api/site-visits
+
+EXPENSES:
+
+* GET /api/expenses
+* POST /api/expenses
+* PUT /api/expenses/:id (approve/reject)
+
+ATTENDANCE:
+
+* POST /api/attendance/check-in
+* POST /api/attendance/check-out
+* GET /api/attendance
+
+INVENTORY:
+
+* GET /api/inventory
+* POST /api/inventory
+
+CLIENTS:
+
+* GET /api/clients
+* POST /api/clients
+
+==================================================
+ADVANCED FEATURES
+=================
+
+* Pagination, filtering, search (leads, clients)
+* Role-based authorization (admin/manager/agent)
+* Input validation (Joi or express-validator)
+* Central error handling middleware
+* Logging system (console + optional file)
+
+==================================================
+SECURITY
+========
+
+* Hash passwords with bcrypt
+* Protect routes with JWT middleware
+* Validate all inputs
+* Prevent SQL injection (ORM or prepared statements)
+
+==================================================
+UTILITIES
+=========
+
+* API response formatter
+* Async error wrapper
+* Environment config loader
+
+==================================================
+BONUS (IMPORTANT)
+=================
+
+* Seeder script for dummy data
+* SQL schema auto-create or migrations
+* API ready for frontend integration
+* CORS enabled
+
+==================================================
+OUTPUT
+======
+
+* Fully working backend code
+
+* MySQL schema included
+
+* Ready to run:
+
+  npm install
+  npm run dev
+
+* No explanations
+
+* No placeholders
+
+* Clean, production-level code
+
+==================================================
+
+IMPORTANT:
+Do NOT explain anything.
+Do NOT ask questions.
+Generate complete backend code with database schema and API.

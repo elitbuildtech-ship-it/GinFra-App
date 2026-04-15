@@ -1,0 +1,193 @@
+Act as a senior full-stack engineer and system integrator.
+
+Your task is to CONNECT and INTEGRATE an existing:
+
+* Frontend: React (Vite + Tailwind/Bootstrap)
+* Backend: Node.js (Express + MySQL)
+
+Into a fully working, production-ready system for:
+
+“GINFRA CRM – Real Estate Operations Platform”
+
+==================================================
+CORE OBJECTIVE
+==============
+
+* Connect frontend UI with backend APIs
+* Replace all mock डेटा with real API data
+* Ensure full CRUD operations work end-to-end
+* Maintain clean, scalable architecture
+
+==================================================
+FRONTEND INTEGRATION RULES
+==========================
+
+1. Create API service layer:
+
+/src/services/api.js
+
+* Use Axios
+
+* Base URL from .env:
+  VITE_API_URL=http://localhost:5000/api
+
+* Add interceptors:
+
+  * Attach JWT token in headers
+  * Handle 401/403 globally
+
+---
+
+2. Replace mock data with API calls:
+
+* Dashboard → fetch stats from backend
+* Leads → GET, POST, PUT, DELETE APIs
+* Site Visits → real data
+* Expenses → real submission + approval
+* Attendance → check-in/check-out API
+* Inventory → CRUD
+* Clients → CRUD
+
+---
+
+3. State Management:
+
+* Use React Context API or Redux Toolkit
+* Manage:
+
+  * Auth state (user + token)
+  * Global loading state
+  * Notifications
+
+---
+
+4. Forms:
+
+* Connect all forms to backend APIs
+* Show validation errors from backend
+* Show success/error toast notifications
+
+---
+
+5. Authentication Flow:
+
+* Login page:
+
+  * POST /api/auth/login
+  * Store JWT in localStorage
+
+* Protect routes:
+
+  * Redirect if not logged in
+
+* Role-based UI:
+
+  * Admin / Manager / Agent
+
+---
+
+6. Dashboard Data Binding:
+
+* Stats cards → dynamic API values
+* Charts → real backend data
+* Activity timeline → API-driven
+
+==================================================
+BACKEND ADJUSTMENTS (IF NEEDED)
+===============================
+
+* Enable CORS for frontend origin
+* Ensure consistent API response format:
+
+{
+success: true,
+data: {},
+message: ""
+}
+
+* Add endpoints for dashboard:
+
+GET /api/dashboard/stats
+GET /api/dashboard/activity
+
+* Add pagination & filters:
+
+/api/leads?page=1&limit=10&search=...
+
+==================================================
+ERROR HANDLING
+==============
+
+* Show user-friendly errors in UI
+* Handle:
+
+  * Network errors
+  * Unauthorized (auto logout)
+  * Validation errors
+
+==================================================
+LOADING STATES
+==============
+
+* Add skeleton loaders
+* Button loading indicators
+* Disable submit while processing
+
+==================================================
+SECURITY
+========
+
+* Store JWT securely
+* Auto logout on token expiry
+* Protect all private routes
+
+==================================================
+TESTING FLOW
+============
+
+* Login → Dashboard loads real data
+* Create Lead → appears in list
+* Update Lead → reflects instantly
+* Add Expense → manager approval flow works
+* Attendance → check-in/check-out works
+
+==================================================
+FOLDER STRUCTURE (FRONTEND)
+===========================
+
+/src
+/services
+/context
+/hooks
+/pages
+/components
+
+==================================================
+BONUS FEATURES
+==============
+
+* Toast notifications (success/error)
+* Global loader
+* Dark mode toggle
+* API retry mechanism
+
+==================================================
+OUTPUT
+======
+
+* Fully integrated frontend + backend
+* No mock data
+* Working authentication
+* Working CRUD operations
+* Clean, production-ready code
+
+Run with:
+Frontend: npm run dev
+Backend: npm run dev
+
+==================================================
+
+IMPORTANT:
+Do NOT explain anything.
+Do NOT ask questions.
+Directly generate integration-ready code changes and API connections.
