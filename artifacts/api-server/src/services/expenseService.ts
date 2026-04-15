@@ -6,6 +6,7 @@ import { ApiError } from "../utils/ApiError";
 interface ExpenseRow extends RowDataPacket {
   id: number;
   user_id: number;
+  title: string | null;
   amount: number;
   category: string;
   description: string | null;
@@ -16,6 +17,7 @@ interface ExpenseRow extends RowDataPacket {
 
 export interface ExpenseInput {
   user_id: number;
+  title?: string;
   amount: number;
   category: string;
   description?: string;
@@ -34,8 +36,8 @@ export async function listExpenses(status?: string) {
 
 export async function createExpense(input: ExpenseInput) {
   const [result] = await getPool().execute<ResultSetHeader>(
-    "INSERT INTO expenses (user_id, amount, category, description, status) VALUES (?, ?, ?, ?, 'pending')",
-    [input.user_id, input.amount, input.category, input.description ?? null],
+    "INSERT INTO expenses (user_id, title, amount, category, description, status) VALUES (?, ?, ?, ?, ?, 'pending')",
+    [input.user_id, input.title ?? input.description ?? "Expense", input.amount, input.category, input.description ?? null],
   );
   return getExpenseById(result.insertId);
 }

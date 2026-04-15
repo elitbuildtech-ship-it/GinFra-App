@@ -4,18 +4,23 @@ import type { InventoryStatus } from "../models/types";
 
 interface InventoryRow extends RowDataPacket {
   id: number;
-  property_name: string;
+  name: string;
+  category: string | null;
+  quantity: number;
+  unit: string | null;
   location: string;
-  price: number;
   status: InventoryStatus;
+  last_updated: Date;
   added_by: number;
   added_by_name: string | null;
 }
 
 export interface InventoryInput {
-  property_name: string;
+  name: string;
+  category?: string;
+  quantity: number;
+  unit?: string;
   location: string;
-  price: number;
   status?: InventoryStatus;
   added_by: number;
 }
@@ -25,7 +30,7 @@ export async function listInventory(status?: string) {
   const where = status ? "WHERE i.status = ?" : "";
   if (status) params.push(status);
   const [rows] = await getPool().execute<InventoryRow[]>(
-    `SELECT i.*, u.name AS added_by_name FROM inventory i LEFT JOIN users u ON u.id = i.added_by ${where} ORDER BY i.id DESC`,
+    `SELECT i.*, u.name AS added_by_name FROM inventory i LEFT JOIN users u ON u.id = i.added_by ${where} ORDER BY i.last_updated DESC, i.id DESC`,
     params,
   );
   return rows;
@@ -33,8 +38,8 @@ export async function listInventory(status?: string) {
 
 export async function createInventoryItem(input: InventoryInput) {
   const [result] = await getPool().execute<ResultSetHeader>(
-    "INSERT INTO inventory (property_name, location, price, status, added_by) VALUES (?, ?, ?, ?, ?)",
-    [input.property_name, input.location, input.price, input.status ?? "available", input.added_by],
+    "INSERT INTO inventory (name, category, quantity, unit, location, status, added_by) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    [input.name, input.category ?? null, input.quantity, input.unit ?? "units", input.location, input.status ?? "in_stock", input.added_by],
   );
   const [rows] = await getPool().execute<InventoryRow[]>(
     "SELECT i.*, u.name AS added_by_name FROM inventory i LEFT JOIN users u ON u.id = i.added_by WHERE i.id = ? LIMIT 1",

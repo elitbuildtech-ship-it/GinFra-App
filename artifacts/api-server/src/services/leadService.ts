@@ -10,6 +10,7 @@ interface LeadRow extends RowDataPacket {
   phone: string;
   budget: string | null;
   source: string | null;
+  property: string | null;
   status: LeadStatus;
   assigned_to: number | null;
   assigned_user_name: string | null;
@@ -25,6 +26,7 @@ export interface LeadInput {
   phone: string;
   budget?: string;
   source?: string;
+  property?: string;
   status?: LeadStatus;
   assigned_to?: number;
 }
@@ -66,8 +68,8 @@ export async function listLeads(filters: { status?: string; search?: string; ass
 export async function createLead(input: LeadInput) {
   const pool = getPool();
   const [result] = await pool.execute<ResultSetHeader>(
-    "INSERT INTO leads (name, phone, budget, source, status, assigned_to) VALUES (?, ?, ?, ?, ?, ?)",
-    [input.name, input.phone, input.budget ?? null, input.source ?? null, input.status ?? "new", input.assigned_to ?? null],
+    "INSERT INTO leads (name, phone, budget, source, property, status, assigned_to) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    [input.name, input.phone, input.budget ?? null, input.source ?? null, input.property ?? null, input.status ?? "new", input.assigned_to ?? null],
   );
   return getLeadById(result.insertId);
 }
@@ -91,7 +93,7 @@ export async function updateLead(id: number, input: Partial<LeadInput>) {
   const fields: string[] = [];
   const params: unknown[] = [];
 
-  for (const key of ["name", "phone", "budget", "source", "status", "assigned_to"] as const) {
+  for (const key of ["name", "phone", "budget", "source", "property", "status", "assigned_to"] as const) {
     if (input[key] !== undefined) {
       fields.push(`${key} = ?`);
       params.push(input[key] ?? null);

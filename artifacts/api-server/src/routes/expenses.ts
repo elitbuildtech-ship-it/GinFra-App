@@ -13,6 +13,7 @@ router.post(
   authenticate,
   [
     body("user_id").isInt({ min: 1 }),
+    body("title").optional().trim().isLength({ min: 2 }),
     body("amount").isFloat({ min: 0 }),
     body("category").trim().isLength({ min: 2 }),
     body("description").optional().trim(),
